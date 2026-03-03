@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>박한솔 주임 커피 사주기 ☕</title>
+  <title id="page-title">사주기</title>
   <style>
     * {
       margin: 0;
@@ -173,12 +173,12 @@
 <body>
 
   <div class="card">
-    <span class="coffee-emoji">☕</span>
-    <h1>박한솔 주임에게<br>커피 한 잔 사줄까요?</h1>
-    <p class="sub">커피 한 잔으로 하루를 응원해요 ㅎㅎ</p>
+    <span class="coffee-emoji" id="main-emoji">☕</span>
+    <h1 id="main-title">사줄까요?</h1>
+    <p class="sub" id="main-sub"></p>
 
     <div class="buttons">
-      <button class="btn-yes" onclick="buyCoffee()">☕ 사주기</button>
+      <button class="btn-yes" id="btn-yes" onclick="buyCoffee()">사주기</button>
       <button class="btn-no" id="btnNo">아니오</button>
     </div>
   </div>
@@ -187,12 +187,26 @@
     <div class="modal">
       <span class="modal-emoji">🎉</span>
       <h2>감사합니다!</h2>
-      <p>박한솔 주임이 행복해합니다 ☕✨</p>
+      <p id="modal-msg"></p>
       <button class="btn-close" onclick="closeModal()">닫기</button>
     </div>
   </div>
 
   <script>
+    // 쿼리스트링 파싱
+    const params = new URLSearchParams(window.location.search);
+    const name  = params.get('name')  || '박한솔 주임';
+    const item  = params.get('item')  || '커피';
+    const emoji = params.get('emoji') || '☕';
+
+    // 텍스트 적용
+    document.getElementById('page-title').textContent  = `${name} ${item} 사주기 ${emoji}`;
+    document.getElementById('main-emoji').textContent  = emoji;
+    document.getElementById('main-title').innerHTML    = `${name}에게<br>${item} 한 번 사줄까요?`;
+    document.getElementById('main-sub').textContent    = `${item} 한 번으로 하루를 응원해요 ㅎㅎ`;
+    document.getElementById('btn-yes').textContent     = `${emoji} 사주기`;
+    document.getElementById('modal-msg').textContent   = `${name}이(가) 행복해합니다 ${emoji}✨`;
+
     const btnNo = document.getElementById('btnNo');
 
     // 처음 위치 초기화 (카드 오른쪽 버튼 자리에 배치)
